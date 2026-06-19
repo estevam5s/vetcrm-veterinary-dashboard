@@ -9,7 +9,7 @@ export default async function OwnerDetailPage({ params }: OwnerDetailPageProps) 
   const { id } = await params
 
   return (
-    <AppLayout breadcrumbs={[{ label: 'Owners', href: '/owners' }, { label: 'Details' }]}>
+    <AppLayout breadcrumbs={[{ label: 'Tutores', href: '/owners' }, { label: 'Detalhes' }]}>
       <OwnerDetailContent ownerId={id} />
     </AppLayout>
   )

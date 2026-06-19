@@ -1,15 +1,11 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
-  title: 'VetCRM - Veterinary Clinic Dashboard',
-  description: 'Complete veterinary clinic CRM with pet records, appointments, medical history, and AI assistant. Built with Next.js 15, shadcn/ui, and Vercel AI SDK.',
+  title: 'PetDo VetCRM',
+  description: 'Public pet shop site and veterinary clinic dashboard in one application.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -21,8 +17,8 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    title: 'VetCRM - Veterinary Clinic Dashboard',
-    description: 'Complete veterinary clinic CRM with pet records, appointments, medical history, and AI assistant. Built with Next.js 15, shadcn/ui, and Vercel AI SDK.',
+    title: 'PetDo VetCRM',
+    description: 'Public pet shop site and veterinary clinic dashboard in one application.',
     images: [
       {
         url: '/og-image.png',
@@ -34,8 +30,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VetCRM - Veterinary Clinic Dashboard',
-    description: 'Complete veterinary clinic CRM with pet records, appointments, medical history, and AI assistant. Built with Next.js 15, shadcn/ui, and Vercel AI SDK.',
+    title: 'PetDo VetCRM',
+    description: 'Public pet shop site and veterinary clinic dashboard in one application.',
     images: ['/og-image.png'],
   },
 }
@@ -46,7 +42,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <body className={`font-sans antialiased`}>
         {children}
         <Analytics />

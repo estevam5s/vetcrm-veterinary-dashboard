@@ -8,6 +8,7 @@ import {
   Users,
   Calendar,
   FileText,
+  Home,
   MessageSquare,
   Settings,
 } from 'lucide-react'
@@ -25,16 +26,17 @@ import {
 } from '@/components/ui/sidebar'
 
 const navItems = [
-  { title: 'Dashboard', href: '/', icon: LayoutDashboard },
+  { title: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { title: 'Pets', href: '/pets', icon: PawPrint },
-  { title: 'Owners', href: '/owners', icon: Users },
-  { title: 'Appointments', href: '/appointments', icon: Calendar },
-  { title: 'Medical Records', href: '/medical-records', icon: FileText },
-  { title: 'AI Assistant', href: '/assistant', icon: MessageSquare },
+  { title: 'Tutores', href: '/owners', icon: Users },
+  { title: 'Agenda', href: '/appointments', icon: Calendar },
+  { title: 'Prontuarios', href: '/medical-records', icon: FileText },
+  { title: 'Assistente IA', href: '/assistant', icon: MessageSquare },
 ]
 
 const bottomNavItems = [
-  { title: 'Settings', href: '/settings', icon: Settings },
+  { title: 'Voltar ao site', href: '/', icon: Home },
+  { title: 'Configuracoes', href: '/settings', icon: Settings },
 ]
 
 export function AppSidebar() {
@@ -49,7 +51,7 @@ export function AppSidebar() {
     <Sidebar>
       <SidebarHeader className="border-b border-sidebar-border px-4 py-4">
         <Link 
-          href="/" 
+          href="/dashboard" 
           className="flex items-center gap-3"
           onClick={handleNavClick}
         >
@@ -58,7 +60,7 @@ export function AppSidebar() {
           </div>
           <div className="flex flex-col">
             <span className="text-lg font-semibold">VetCRM</span>
-            <span className="text-xs text-sidebar-foreground/70">Clinic Management</span>
+            <span className="text-xs text-sidebar-foreground/70">Gestao veterinaria</span>
           </div>
         </Link>
       </SidebarHeader>

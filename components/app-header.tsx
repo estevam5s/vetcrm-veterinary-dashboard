@@ -1,6 +1,7 @@
 'use client'
 
-import { Menu } from 'lucide-react'
+import Link from 'next/link'
+import { Home, Menu } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Breadcrumb,
@@ -26,7 +27,7 @@ export function AppHeader({ breadcrumbs = [] }: AppHeaderProps) {
           size="icon"
           className="md:hidden ml-auto order-last text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
           onClick={toggleSidebar}
-          aria-label="Toggle menu"
+          aria-label="Abrir menu"
         >
           <Menu className="size-5" />
         </Button>
@@ -34,7 +35,7 @@ export function AppHeader({ breadcrumbs = [] }: AppHeaderProps) {
       
       <Breadcrumb className="flex-1">
         <BreadcrumbList>
-          <BreadcrumbLink href="/" className="font-semibold text-sidebar-primary md:text-primary">
+          <BreadcrumbLink href="/dashboard" className="font-semibold text-sidebar-primary md:text-primary">
             VetCRM
           </BreadcrumbLink>
           
@@ -50,6 +51,17 @@ export function AppHeader({ breadcrumbs = [] }: AppHeaderProps) {
           ))}
         </BreadcrumbList>
       </Breadcrumb>
+      <Button
+        variant="outline"
+        size="sm"
+        className="hidden md:inline-flex gap-2"
+        asChild
+      >
+        <Link href="/">
+          <Home className="size-4" />
+          Voltar ao site
+        </Link>
+      </Button>
     </header>
   )
 }

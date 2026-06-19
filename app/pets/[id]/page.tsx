@@ -9,7 +9,7 @@ export default async function PetDetailPage({ params }: PetDetailPageProps) {
   const { id } = await params
 
   return (
-    <AppLayout breadcrumbs={[{ label: 'Pets', href: '/pets' }, { label: 'Details' }]}>
+    <AppLayout breadcrumbs={[{ label: 'Pets', href: '/pets' }, { label: 'Detalhes' }]}>
       <PetDetailContent petId={id} />
     </AppLayout>
   )

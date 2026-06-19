@@ -5,7 +5,7 @@ import { AssistantContent } from '@/components/assistant/assistant-content'
 
 export default function AssistantPage() {
   return (
-    <AppLayout breadcrumbs={[{ label: 'AI Assistant' }]}>
+    <AppLayout breadcrumbs={[{ label: 'Assistente IA' }]}>
       <AssistantContent />
     </AppLayout>
   )
