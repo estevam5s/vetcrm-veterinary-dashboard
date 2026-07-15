@@ -34,15 +34,17 @@ import {
 import { Plus, Search, MoreHorizontal, Edit, Trash2, PawPrint, Eye } from 'lucide-react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { PetAvatar } from '@/components/avatars'
+import { ExportButton } from '@/components/export-button'
 import { PetFormDialog } from './pet-form-dialog'
 
 const speciesIcons: Record<string, string> = {
-  dog: 'Dog',
-  cat: 'Cat',
-  bird: 'Bird',
-  rabbit: 'Rabbit',
-  reptile: 'Reptile',
-  other: 'Other',
+  dog: 'Cão',
+  cat: 'Gato',
+  bird: 'Ave',
+  rabbit: 'Coelho',
+  reptile: 'Réptil',
+  other: 'Outro',
 }
 
 type SpeciesFilter = Pet['species'] | 'all'
@@ -125,12 +127,15 @@ export function PetsContent() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold tracking-tight">Pets</h1>
-          <p className="text-muted-foreground">Manage your patient records</p>
+          <p className="text-muted-foreground">Gerencie os pacientes da sua clínica</p>
         </div>
-        <Button onClick={() => setDialogOpen(true)}>
-          <Plus className="size-4 mr-2" />
-          Add Pet
-        </Button>
+        <div className="flex items-center gap-2">
+          <ExportButton filename="pets" rows={filteredPets.map((p) => ({ nome: p.name, especie: speciesIcons[p.species], raca: p.breed, peso: p.weight, tutor: getOwnerName(p.ownerId) }))} />
+          <Button onClick={() => setDialogOpen(true)} className="bg-teal-600 hover:bg-teal-700">
+            <Plus className="size-4 mr-2" />
+            Novo pet
+          </Button>
+        </div>
       </div>
 
       <Card>
@@ -175,11 +180,11 @@ export function PetsContent() {
           {filteredPets.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <PawPrint className="size-12 text-muted-foreground/50 mb-4" />
-              <h3 className="text-lg font-medium">No pets found</h3>
+              <h3 className="text-lg font-medium">Nenhum pet encontrado</h3>
               <p className="text-muted-foreground">
                 {searchQuery || speciesFilter !== 'all'
-                  ? 'Try adjusting your filters'
-                  : 'Get started by adding your first pet'}
+                  ? 'Tente ajustar os filtros'
+                  : 'Comece cadastrando seu primeiro pet'}
               </p>
             </div>
           ) : (
@@ -187,12 +192,12 @@ export function PetsContent() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead>Species</TableHead>
-                    <TableHead className="hidden md:table-cell">Breed</TableHead>
-                    <TableHead className="hidden sm:table-cell">Age</TableHead>
-                    <TableHead className="hidden lg:table-cell">Weight</TableHead>
-                    <TableHead>Owner</TableHead>
+                    <TableHead>Nome</TableHead>
+                    <TableHead>Espécie</TableHead>
+                    <TableHead className="hidden md:table-cell">Raça</TableHead>
+                    <TableHead className="hidden sm:table-cell">Idade</TableHead>
+                    <TableHead className="hidden lg:table-cell">Peso</TableHead>
+                    <TableHead>Tutor</TableHead>
                     <TableHead className="w-10"></TableHead>
                   </TableRow>
                 </TableHeader>
@@ -202,23 +207,9 @@ export function PetsContent() {
                       <TableCell>
                         <Link
                           href={`/pets/${pet.id}`}
-                          className="flex items-center gap-2 font-medium hover:text-primary transition-colors"
+                          className="flex items-center gap-3 font-medium hover:text-primary transition-colors"
                         >
-                          {pet.imageUrl ? (
-                            <div className="size-8 rounded-full overflow-hidden shrink-0">
-                              <Image
-                                src={pet.imageUrl}
-                                alt={pet.name}
-                                width={32}
-                                height={32}
-                                className="size-full object-cover"
-                              />
-                            </div>
-                          ) : (
-                            <div className="flex size-8 items-center justify-center rounded-full bg-primary/10 shrink-0">
-                              <PawPrint className="size-4 text-primary" />
-                            </div>
-                          )}
+                          <PetAvatar pet={pet} size={36} />
                           {pet.name}
                         </Link>
                       </TableCell>
@@ -227,7 +218,7 @@ export function PetsContent() {
                       </TableCell>
                       <TableCell className="hidden md:table-cell">{pet.breed}</TableCell>
                       <TableCell className="hidden sm:table-cell">
-                        {calculateAge(pet.dateOfBirth)} yrs
+                        {calculateAge(pet.dateOfBirth)} anos
                       </TableCell>
                       <TableCell className="hidden lg:table-cell">{pet.weight} kg</TableCell>
                       <TableCell>

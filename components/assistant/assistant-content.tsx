@@ -96,11 +96,11 @@ Recent owners: ${owners.slice(0, 3).map((o) => `${o.firstName} ${o.lastName}`).j
             <div className="flex gap-1 shrink-0">
               <Button variant="ghost" size="icon" className="size-8" onClick={clearChat} disabled={messages.length === 0}>
                 <MessageSquare className="size-4" />
-                <span className="sr-only">Clear Chat</span>
+                <span className="sr-only">Limpar conversa</span>
               </Button>
               <Button variant="ghost" size="icon" className="size-8" onClick={() => setSettingsOpen(true)}>
                 <Settings className="size-4" />
-                <span className="sr-only">Settings</span>
+                <span className="sr-only">Configurações</span>
               </Button>
             </div>
           </CardTitle>
@@ -110,15 +110,15 @@ Recent owners: ${owners.slice(0, 3).map((o) => `${o.firstName} ${o.lastName}`).j
             {messages.length === 0 ? (
               <div className="flex flex-col items-center justify-center h-full text-center py-8 md:py-12 px-2">
                 <MessageSquare className="size-10 md:size-12 text-muted-foreground/50 mb-3 md:mb-4" />
-                <h3 className="text-base md:text-lg font-medium">How can I help you today?</h3>
+                <h3 className="text-base md:text-lg font-medium">Como posso ajudar você hoje?</h3>
                 <p className="text-sm text-muted-foreground max-w-md mt-1">
-                  I can help with patient info, appointments, medical records, and veterinary questions.
+                  Posso ajudar com informações de pacientes, agendamentos, prontuários e dúvidas veterinárias.
                 </p>
                 <div className="flex flex-wrap justify-center gap-2 mt-4 md:mt-6">
                   {[
-                    "How many pets?",
-                    "Today's appointments",
-                    "Anxious pet tips",
+                    "Quantos pets?",
+                    "Agendamentos de hoje",
+                    "Dicas para pet ansioso",
                   ].map((suggestion) => (
                     <Button
                       key={suggestion}
@@ -192,7 +192,7 @@ Recent owners: ${owners.slice(0, 3).map((o) => `${o.firstName} ${o.lastName}`).j
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
-              placeholder="Ask about your clinic..."
+              placeholder="Pergunte sobre a sua clínica..."
               className="min-h-[44px] max-h-24 md:max-h-32 resize-none text-sm md:text-base"
               rows={1}
               disabled={isLoading}
@@ -204,7 +204,7 @@ Recent owners: ${owners.slice(0, 3).map((o) => `${o.firstName} ${o.lastName}`).j
               disabled={isLoading || !input.trim()}
             >
               <Send className="size-4" />
-              <span className="sr-only">Send message</span>
+              <span className="sr-only">Enviar mensagem</span>
             </Button>
           </form>
         </CardContent>

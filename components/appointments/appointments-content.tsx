@@ -74,31 +74,31 @@ export function AppointmentsContent() {
     .sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time))
 
   const statusOptions: { value: StatusFilter; label: string }[] = [
-    { value: 'all', label: 'All Status' },
-    { value: 'scheduled', label: 'Scheduled' },
-    { value: 'confirmed', label: 'Confirmed' },
-    { value: 'in-progress', label: 'In Progress' },
-    { value: 'completed', label: 'Completed' },
-    { value: 'cancelled', label: 'Cancelled' },
+    { value: 'all', label: "Todos os status" },
+    { value: 'scheduled', label: "Agendado" },
+    { value: 'confirmed', label: "Confirmado" },
+    { value: 'in-progress', label: "Em andamento" },
+    { value: 'completed', label: "Concluído" },
+    { value: 'cancelled', label: "Cancelado" },
   ]
 
   const typeOptions: { value: TypeFilter; label: string }[] = [
-    { value: 'all', label: 'All Types' },
-    { value: 'checkup', label: 'Checkup' },
-    { value: 'vaccination', label: 'Vaccination' },
-    { value: 'surgery', label: 'Surgery' },
-    { value: 'grooming', label: 'Grooming' },
-    { value: 'emergency', label: 'Emergency' },
-    { value: 'follow-up', label: 'Follow-up' },
+    { value: 'all', label: "Todos os tipos" },
+    { value: 'checkup', label: "Check-up" },
+    { value: 'vaccination', label: "Vacinação" },
+    { value: 'surgery', label: "Cirurgia" },
+    { value: 'grooming', label: "Banho e tosa" },
+    { value: 'emergency', label: "Emergência" },
+    { value: 'follow-up', label: "Retorno" },
   ]
 
   const getStatusBadge = (status: Appointment['status']) => {
     const variants: Record<string, { variant: 'default' | 'secondary' | 'destructive' | 'outline'; label: string }> = {
-      scheduled: { variant: 'secondary', label: 'Scheduled' },
-      confirmed: { variant: 'default', label: 'Confirmed' },
-      'in-progress': { variant: 'outline', label: 'In Progress' },
-      completed: { variant: 'secondary', label: 'Completed' },
-      cancelled: { variant: 'destructive', label: 'Cancelled' },
+      scheduled: { variant: 'secondary', label: "Agendado" },
+      confirmed: { variant: 'default', label: "Confirmado" },
+      'in-progress': { variant: 'outline', label: "Em andamento" },
+      completed: { variant: 'secondary', label: "Concluído" },
+      cancelled: { variant: 'destructive', label: "Cancelado" },
     }
     const config = variants[status]
     return <Badge variant={config.variant}>{config.label}</Badge>
@@ -128,7 +128,7 @@ export function AppointmentsContent() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center p-8">
-        <div className="animate-pulse text-muted-foreground">Loading appointments...</div>
+        <div className="animate-pulse text-muted-foreground">Carregando agendamentos...</div>
       </div>
     )
   }
@@ -137,12 +137,12 @@ export function AppointmentsContent() {
     <div className="p-4 md:p-6 space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Appointments</h1>
-          <p className="text-muted-foreground">Schedule and manage appointments</p>
+          <h1 className="text-2xl font-bold tracking-tight">Agenda</h1>
+          <p className="text-muted-foreground">Agende e gerencie os atendimentos</p>
         </div>
         <Button onClick={() => setDialogOpen(true)}>
           <Plus className="size-4 mr-2" />
-          New Appointment
+          Novo agendamento
         </Button>
       </div>
 
@@ -150,8 +150,8 @@ export function AppointmentsContent() {
         <CardHeader className="pb-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle>Appointment Schedule</CardTitle>
-              <CardDescription>{filteredAppointments.length} appointments</CardDescription>
+              <CardTitle>Agenda de atendimentos</CardTitle>
+              <CardDescription>{filteredAppointments.length} agendamentos</CardDescription>
             </div>
             <div className="flex items-center gap-2 flex-wrap">
               {/* Status filter chip */}
@@ -218,11 +218,11 @@ export function AppointmentsContent() {
           {filteredAppointments.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <Calendar className="size-12 text-muted-foreground/50 mb-4" />
-              <h3 className="text-lg font-medium">No appointments found</h3>
+              <h3 className="text-lg font-medium">Nenhum agendamento encontrado</h3>
               <p className="text-muted-foreground">
                 {statusFilter !== 'all' || typeFilter !== 'all'
                   ? 'Try adjusting your filters'
-                  : 'Schedule your first appointment'}
+                  : 'Crie seu primeiro agendamento'}
               </p>
             </div>
           ) : (
@@ -256,7 +256,7 @@ export function AppointmentsContent() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuItem onClick={() => handleEdit(apt)}>
                             <Edit className="size-4 mr-2" />
-                            Edit
+                            Editar
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
@@ -264,7 +264,7 @@ export function AppointmentsContent() {
                             disabled={apt.status === 'confirmed'}
                           >
                             <Check className="size-4 mr-2" />
-                            Confirm
+                            Confirmar
                           </DropdownMenuItem>
                           <DropdownMenuItem
                             onClick={() => handleStatusChange(apt.id, 'in-progress')}
@@ -285,7 +285,7 @@ export function AppointmentsContent() {
                             disabled={apt.status === 'cancelled'}
                           >
                             <X className="size-4 mr-2" />
-                            Cancel
+                            Cancelar
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
@@ -293,7 +293,7 @@ export function AppointmentsContent() {
                             className="text-destructive"
                           >
                             <Trash2 className="size-4 mr-2" />
-                            Delete
+                            Excluir
                           </DropdownMenuItem>
                         </DropdownMenuContent>
                       </DropdownMenu>
@@ -329,11 +329,11 @@ export function AppointmentsContent() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Date & Time</TableHead>
+                    <TableHead>Data e hora</TableHead>
                     <TableHead>Pet</TableHead>
-                    <TableHead className="hidden sm:table-cell">Owner</TableHead>
-                    <TableHead>Type</TableHead>
-                    <TableHead className="hidden md:table-cell">Veterinarian</TableHead>
+                    <TableHead className="hidden sm:table-cell">Tutor</TableHead>
+                    <TableHead>Tipo</TableHead>
+                    <TableHead className="hidden md:table-cell">Veterinário</TableHead>
                     <TableHead>Status</TableHead>
                     <TableHead className="w-10"></TableHead>
                   </TableRow>
@@ -386,7 +386,7 @@ export function AppointmentsContent() {
                           <DropdownMenuContent align="end">
                             <DropdownMenuItem onClick={() => handleEdit(apt)}>
                               <Edit className="size-4 mr-2" />
-                              Edit
+                              Editar
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
@@ -394,7 +394,7 @@ export function AppointmentsContent() {
                               disabled={apt.status === 'confirmed'}
                             >
                               <Check className="size-4 mr-2" />
-                              Confirm
+                              Confirmar
                             </DropdownMenuItem>
                             <DropdownMenuItem
                               onClick={() => handleStatusChange(apt.id, 'in-progress')}
@@ -415,7 +415,7 @@ export function AppointmentsContent() {
                               disabled={apt.status === 'cancelled'}
                             >
                               <X className="size-4 mr-2" />
-                              Cancel
+                              Cancelar
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
                             <DropdownMenuItem
@@ -423,7 +423,7 @@ export function AppointmentsContent() {
                               className="text-destructive"
                             >
                               <Trash2 className="size-4 mr-2" />
-                              Delete
+                              Excluir
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>
@@ -447,15 +447,15 @@ export function AppointmentsContent() {
       <AlertDialog open={!!deletingAppointment} onOpenChange={() => setDeletingAppointment(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Appointment</AlertDialogTitle>
+            <AlertDialogTitle>Excluir agendamento</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete this appointment? This action cannot be undone.
+              Tem certeza que deseja excluir este agendamento? Esta ação não pode ser desfeita.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
             <AlertDialogAction onClick={confirmDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-              Delete
+              Excluir
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

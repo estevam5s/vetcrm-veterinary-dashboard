@@ -33,6 +33,8 @@ import {
 import { Plus, Search, MoreHorizontal, Edit, Trash2, Users, Eye, PawPrint } from 'lucide-react'
 import Link from 'next/link'
 import { OwnerFormDialog } from './owner-form-dialog'
+import { OwnerAvatar } from '@/components/avatars'
+import { ExportButton } from '@/components/export-button'
 
 export function OwnersContent() {
   const { owners, isLoading } = useOwners()
@@ -96,13 +98,16 @@ export function OwnersContent() {
     <div className="p-4 md:p-6 space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Owners</h1>
-          <p className="text-muted-foreground">Manage your client directory</p>
+          <h1 className="text-2xl font-bold tracking-tight">Tutores</h1>
+          <p className="text-muted-foreground">Gerencie os tutores dos pacientes</p>
         </div>
-        <Button onClick={() => setDialogOpen(true)}>
-          <Plus className="size-4 mr-2" />
-          Add Owner
-        </Button>
+        <div className="flex items-center gap-2">
+          <ExportButton filename="tutores" rows={filteredOwners.map((o) => ({ nome: `${o.firstName} ${o.lastName}`, email: o.email, telefone: o.phone, endereco: o.address, pets: o.petIds.length }))} />
+          <Button onClick={() => setDialogOpen(true)} className="bg-teal-600 hover:bg-teal-700">
+            <Plus className="size-4 mr-2" />
+            Novo tutor
+          </Button>
+        </div>
       </div>
 
       <Card>
@@ -127,9 +132,9 @@ export function OwnersContent() {
           {filteredOwners.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <Users className="size-12 text-muted-foreground/50 mb-4" />
-              <h3 className="text-lg font-medium">No clients found</h3>
+              <h3 className="text-lg font-medium">Nenhum tutor encontrado</h3>
               <p className="text-muted-foreground">
-                {searchQuery ? 'Try adjusting your search' : 'Get started by adding your first client'}
+                {searchQuery ? 'Tente ajustar a busca' : 'Comece cadastrando seu primeiro tutor'}
               </p>
             </div>
           ) : (
@@ -137,9 +142,9 @@ export function OwnersContent() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>Name</TableHead>
-                    <TableHead className="hidden sm:table-cell">Email</TableHead>
-                    <TableHead className="hidden md:table-cell">Phone</TableHead>
+                    <TableHead>Tutor</TableHead>
+                    <TableHead className="hidden sm:table-cell">E-mail</TableHead>
+                    <TableHead className="hidden md:table-cell">Telefone</TableHead>
                     <TableHead>Pets</TableHead>
                     <TableHead className="w-10"></TableHead>
                   </TableRow>
@@ -150,8 +155,9 @@ export function OwnersContent() {
                       <TableCell>
                         <Link
                           href={`/owners/${owner.id}`}
-                          className="font-medium hover:text-primary transition-colors"
+                          className="flex items-center gap-3 font-medium hover:text-primary transition-colors"
                         >
+                          <OwnerAvatar name={`${owner.firstName} ${owner.lastName}`} size={36} />
                           {owner.firstName} {owner.lastName}
                         </Link>
                       </TableCell>

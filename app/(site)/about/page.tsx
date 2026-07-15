@@ -1,162 +1,104 @@
-import Image from "next/image"
+import type { Metadata } from "next"
 import Link from "next/link"
-import { Heart, Award, Users, Truck } from "lucide-react"
-
+import { Heart, ShieldCheck, Sparkles, Stethoscope, CalendarCheck, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
+
+export const metadata: Metadata = {
+  title: "Sobre",
+  description: "Conheça o VetCRM: o sistema de gestão criado para clínicas veterinárias organizarem pets, tutores, agenda, prontuários e atendimento com apoio de IA.",
+  alternates: { canonical: "/about" },
+}
+
+const VALORES = [
+  { icon: Heart, title: "Cuidado em primeiro lugar", text: "Ajudamos sua equipe a dedicar mais tempo aos animais e menos à burocracia do dia a dia." },
+  { icon: ShieldCheck, title: "Segurança e privacidade", text: "Dados isolados por clínica, criptografia em trânsito e controle de acesso por perfil, com foco na adequação à LGPD." },
+  { icon: Sparkles, title: "Tecnologia com propósito", text: "Assistente de IA que apoia a organização e a redação — a decisão clínica é sempre do profissional habilitado." },
+  { icon: Stethoscope, title: "Feito para a rotina veterinária", text: "Construído junto de clínicas reais: agenda, prontuário e pacientes pensados para o fluxo do consultório." },
+]
+
+const PASSOS = [
+  { icon: CalendarCheck, title: "Organize a agenda", text: "Centralize atendimentos, status e lembretes de retorno e vacinação em um só lugar." },
+  { icon: Stethoscope, title: "Acompanhe os pacientes", text: "Cadastro completo de pets e tutores, com histórico e vínculos sempre acessíveis." },
+  { icon: FileText, title: "Registre o prontuário", text: "Consultas, vacinas, cirurgias e exames documentados, com apoio do assistente de IA." },
+]
 
 export default function AboutPage() {
   return (
-    <div className="container px-4 py-8 md:px-6 md:py-12">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">About PetDo</h1>
-        <div className="flex items-center text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-primary">
-            Home
-          </Link>
-          <span className="mx-2">/</span>
-          <span>About</span>
-        </div>
+    <div className="container py-12 md:py-16">
+      <div className="mb-10 text-center max-w-2xl mx-auto">
+        <span className="inline-flex items-center gap-2 rounded-full bg-teal-600/10 px-3 py-1 text-sm font-medium text-teal-700">
+          <Stethoscope className="size-4" /> Sobre o VetCRM
+        </span>
+        <h1 className="mt-4 text-3xl md:text-4xl font-bold">A gestão da sua clínica, simples e completa</h1>
+        <p className="mt-3 text-muted-foreground">
+          O VetCRM nasceu para tirar as clínicas veterinárias das planilhas e papéis soltos, reunindo pets, tutores,
+          agenda, prontuários e atendimento com apoio de inteligência artificial em uma plataforma só.
+        </p>
       </div>
 
-      {/* Hero Section */}
       <div className="grid md:grid-cols-2 gap-8 items-center mb-16">
-        <div>
-          <h2 className="text-3xl font-bold mb-4">Our Story</h2>
-          <p className="text-muted-foreground mb-4">
-            Founded in 2015, PetDo started with a simple mission: to provide high-quality products for pets and make pet
-            parenting easier and more enjoyable.
-          </p>
-          <p className="text-muted-foreground mb-4">
-            What began as a small local shop has grown into a trusted online destination for pet lovers across the
-            country. Our founder, Sarah Johnson, a passionate dog owner, recognized the need for premium pet products
-            that prioritize both quality and affordability.
+        <div className="space-y-4">
+          <h2 className="text-2xl font-bold">Nossa missão</h2>
+          <p className="text-muted-foreground">
+            Acreditamos que profissionais de medicina veterinária deveriam passar mais tempo cuidando de animais e menos
+            tempo brigando com a burocracia. Por isso criamos uma ferramenta acessível, em português e em reais, que
+            cresce junto com a clínica — do consultório individual à rede com múltiplas unidades.
           </p>
           <p className="text-muted-foreground">
-            Today, we continue to be guided by our love for animals and commitment to exceptional customer service.
-            Every product in our catalog is carefully selected to ensure it meets our high standards for quality,
-            safety, and value.
+            Cada recurso é pensado para a realidade brasileira: limites por uso (pets, tutores, agendamentos), suporte em
+            português e um caminho claro de evolução, do plano gratuito ao Enterprise.
           </p>
-        </div>
-        <div className="relative h-[300px] md:h-[400px] rounded-lg overflow-hidden">
-          <Image
-            src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?q=80&w=2069&auto=format&fit=crop&ixlib=rb-4.0.3"
-            alt="PetDo team with dogs"
-            fill
-            className="object-cover"
-          />
-        </div>
-      </div>
-
-      {/* Values Section */}
-      <div className="mb-16">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold mb-4">Our Values</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            At PetDo, our core values guide everything we do, from product selection to customer service.
-          </p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-card rounded-lg border p-6 text-center">
-            <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mx-auto mb-4">
-              <Heart className="h-6 w-6" />
-            </div>
-            <h3 className="font-semibold text-lg mb-2">Pet Wellbeing</h3>
-            <p className="text-muted-foreground">
-              We prioritize products that contribute to the health, happiness, and wellbeing of your pets.
-            </p>
-          </div>
-
-          <div className="bg-card rounded-lg border p-6 text-center">
-            <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mx-auto mb-4">
-              <Award className="h-6 w-6" />
-            </div>
-            <h3 className="font-semibold text-lg mb-2">Quality Assurance</h3>
-            <p className="text-muted-foreground">
-              We rigorously test and verify all products to ensure they meet our high standards for quality and safety.
-            </p>
-          </div>
-
-          <div className="bg-card rounded-lg border p-6 text-center">
-            <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mx-auto mb-4">
-              <Users className="h-6 w-6" />
-            </div>
-            <h3 className="font-semibold text-lg mb-2">Customer Focus</h3>
-            <p className="text-muted-foreground">
-              We're dedicated to providing exceptional service and building lasting relationships with our customers.
-            </p>
-          </div>
-
-          <div className="bg-card rounded-lg border p-6 text-center">
-            <div className="h-12 w-12 bg-primary/10 rounded-full flex items-center justify-center text-primary mx-auto mb-4">
-              <Truck className="h-6 w-6" />
-            </div>
-            <h3 className="font-semibold text-lg mb-2">Reliability</h3>
-            <p className="text-muted-foreground">
-              We deliver on our promises with fast shipping, accurate orders, and responsive customer support.
-            </p>
+          <div className="flex flex-wrap gap-3 pt-2">
+            <Button asChild className="bg-teal-600 hover:bg-teal-700"><Link href="/register">Começar grátis</Link></Button>
+            <Button asChild variant="outline"><Link href="/preco">Ver planos</Link></Button>
           </div>
         </div>
-      </div>
-
-      {/* Team Section */}
-      <div className="mb-16">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold mb-4">Meet Our Team</h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
-            The passionate people behind PetDo who work tirelessly to bring the best products to you and your pets.
-          </p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[
-            {
-              name: "Sarah Johnson",
-              role: "Founder & CEO",
-              image:
-                "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3",
-            },
-            {
-              name: "Michael Chen",
-              role: "Head of Product",
-              image:
-                "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3",
-            },
-            {
-              name: "Emily Rodriguez",
-              role: "Customer Experience",
-              image:
-                "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1961&auto=format&fit=crop&ixlib=rb-4.0.3",
-            },
-            {
-              name: "David Kim",
-              role: "Logistics Manager",
-              image:
-                "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.0.3",
-            },
-          ].map((member, index) => (
-            <div key={index} className="bg-card rounded-lg border overflow-hidden">
-              <div className="relative h-64 w-full">
-                <Image src={member.image || "/placeholder.svg"} alt={member.name} fill className="object-cover" />
-              </div>
-              <div className="p-4 text-center">
-                <h3 className="font-semibold text-lg">{member.name}</h3>
-                <p className="text-muted-foreground">{member.role}</p>
-              </div>
+        <div className="grid gap-4 sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
+          {[{ v: "100%", l: "em português" }, { v: "7 dias", l: "de teste grátis" }, { v: "IA", l: "apoio ao atendimento" }].map((s) => (
+            <div key={s.l} className="rounded-xl border bg-card p-6 text-center">
+              <div className="text-3xl font-bold text-teal-600">{s.v}</div>
+              <div className="text-sm text-muted-foreground mt-1">{s.l}</div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* CTA Section */}
-      <div className="bg-primary text-primary-foreground rounded-lg p-8 md:p-12 text-center">
-        <h2 className="text-2xl md:text-3xl font-bold mb-4">Join the PetDo Family</h2>
-        <p className="max-w-2xl mx-auto mb-6">
-          Discover premium products for your furry friends and join thousands of satisfied pet parents who trust PetDo.
-        </p>
-        <Button size="lg" variant="secondary" asChild>
-          <Link href="/shop">Shop Now</Link>
-        </Button>
+      <div className="mb-16">
+        <div className="text-center mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold">Nossos valores</h2>
+          <p className="text-muted-foreground max-w-2xl mx-auto mt-2">O que guia cada decisão de produto no VetCRM.</p>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {VALORES.map((v) => (
+            <div key={v.title} className="bg-card rounded-xl border p-6 text-center transition-shadow hover:shadow-md">
+              <div className="size-12 bg-teal-600/10 rounded-full flex items-center justify-center text-teal-600 mx-auto mb-4"><v.icon className="size-6" /></div>
+              <h3 className="font-semibold text-lg mb-2">{v.title}</h3>
+              <p className="text-muted-foreground text-sm">{v.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mb-16">
+        <div className="text-center mb-8">
+          <h2 className="text-2xl md:text-3xl font-bold">Como o VetCRM ajuda</h2>
+        </div>
+        <div className="grid sm:grid-cols-3 gap-6">
+          {PASSOS.map((p, i) => (
+            <div key={p.title} className="relative bg-card rounded-xl border p-6">
+              <div className="absolute -top-3 -left-3 size-8 rounded-full bg-teal-600 text-white flex items-center justify-center text-sm font-bold">{i + 1}</div>
+              <p.icon className="size-7 text-teal-600 mb-3" />
+              <h3 className="font-semibold text-lg mb-1">{p.title}</h3>
+              <p className="text-muted-foreground text-sm">{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="bg-gradient-to-br from-teal-600 to-emerald-700 text-white rounded-2xl p-8 md:p-12 text-center">
+        <h2 className="text-2xl md:text-3xl font-bold mb-3">Pronto para organizar sua clínica?</h2>
+        <p className="max-w-2xl mx-auto mb-6 text-white/80">Crie sua conta gratuita em minutos. Sem cartão de crédito para o plano Inicial.</p>
+        <Button size="lg" variant="secondary" asChild><Link href="/register">Criar conta gratuita</Link></Button>
       </div>
     </div>
   )

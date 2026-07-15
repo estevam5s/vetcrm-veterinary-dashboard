@@ -2,34 +2,44 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { MapPin, Phone, Mail, Clock } from "lucide-react"
-
+import { MapPin, Phone, Mail, Clock, Loader2, CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Card, CardContent } from "@/components/ui/card"
+import { createClient } from "@/lib/supabase/client"
 
 export default function ContactPage() {
-  const [formSubmitted, setFormSubmitted] = useState(false)
+  const [sent, setSent] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [form, setForm] = useState({ nome: "", email: "", telefone: "", assunto: "Dúvida geral", mensagem: "" })
 
-  const handleSubmit = (e) => {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    // In a real application, you would handle form submission here
-    setFormSubmitted(true)
+    setLoading(true)
+    try {
+      const supabase = createClient()
+      const { data: { user } } = await supabase.auth.getUser()
+      await supabase.from("support_messages").insert({
+        user_id: user?.id ?? null,
+        email: form.email,
+        subject: `[Contato] ${form.assunto} — ${form.nome}`,
+        message: `${form.mensagem}\n\nTelefone: ${form.telefone || "—"}`,
+        priority: false,
+      })
+    } catch { /* segue mesmo se falhar (visitante anônimo) */ }
+    setLoading(false)
+    setSent(true)
   }
 
   return (
-    <div className="container px-4 py-8 md:px-6 md:py-12">
+    <div className="container py-10 md:py-14">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Contact Us</h1>
+        <h1 className="text-3xl font-bold mb-2">Fale com a gente</h1>
         <div className="flex items-center text-sm text-muted-foreground">
-          <Link href="/" className="hover:text-primary">
-            Home
-          </Link>
-          <span className="mx-2">/</span>
-          <span>Contact</span>
+          <Link href="/" className="hover:text-teal-600">Início</Link><span className="mx-2">/</span><span>Contato</span>
         </div>
       </div>
 
@@ -37,244 +47,59 @@ export default function ContactPage() {
         <div className="md:col-span-2">
           <Card>
             <CardContent className="p-6">
-              <h2 className="text-2xl font-semibold mb-6">Get in Touch</h2>
-
-              {formSubmitted ? (
-                <div className="bg-primary/10 text-primary p-4 rounded-lg mb-6">
-                  <h3 className="font-semibold text-lg mb-2">Thank You!</h3>
-                  <p>Your message has been sent successfully. We'll get back to you as soon as possible.</p>
+              <h2 className="text-2xl font-semibold mb-6">Envie sua mensagem</h2>
+              {sent ? (
+                <div className="bg-teal-600/10 text-teal-700 p-6 rounded-lg flex items-start gap-3">
+                  <CheckCircle2 className="size-6 shrink-0" />
+                  <div><h3 className="font-semibold text-lg mb-1">Obrigado!</h3><p className="text-sm">Sua mensagem foi enviada com sucesso. Nossa equipe responderá o quanto antes.</p></div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label htmlFor="first-name">First Name</Label>
-                      <Input id="first-name" placeholder="John" required />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="last-name">Last Name</Label>
-                      <Input id="last-name" placeholder="Doe" required />
-                    </div>
+                    <div className="space-y-2"><Label htmlFor="nome">Nome</Label><Input id="nome" required placeholder="Dra. Ana Silva" value={form.nome} onChange={(e) => setForm({ ...form, nome: e.target.value })} /></div>
+                    <div className="space-y-2"><Label htmlFor="telefone">Telefone (opcional)</Label><Input id="telefone" type="tel" placeholder="(11) 99999-0000" value={form.telefone} onChange={(e) => setForm({ ...form, telefone: e.target.value })} /></div>
                   </div>
-
+                  <div className="space-y-2"><Label htmlFor="email">E-mail</Label><Input id="email" type="email" required placeholder="voce@clinica.com.br" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></div>
                   <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" placeholder="john.doe@example.com" required />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="phone">Phone (Optional)</Label>
-                    <Input id="phone" type="tel" placeholder="(123) 456-7890" />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="subject">Subject</Label>
-                    <Select>
-                      <SelectTrigger id="subject">
-                        <SelectValue placeholder="Select a subject" />
-                      </SelectTrigger>
+                    <Label htmlFor="assunto">Assunto</Label>
+                    <Select value={form.assunto} onValueChange={(v) => setForm({ ...form, assunto: v })}>
+                      <SelectTrigger id="assunto"><SelectValue /></SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="general">General Inquiry</SelectItem>
-                        <SelectItem value="order">Order Status</SelectItem>
-                        <SelectItem value="return">Returns & Refunds</SelectItem>
-                        <SelectItem value="product">Product Information</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
+                        <SelectItem value="Dúvida geral">Dúvida geral</SelectItem>
+                        <SelectItem value="Planos e preços">Planos e preços</SelectItem>
+                        <SelectItem value="Suporte técnico">Suporte técnico</SelectItem>
+                        <SelectItem value="Vendas / Enterprise">Vendas / Enterprise</SelectItem>
+                        <SelectItem value="Outro">Outro</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="message">Message</Label>
-                    <Textarea id="message" placeholder="How can we help you?" className="min-h-[150px]" required />
-                  </div>
-
-                  <Button type="submit" className="w-full sm:w-auto">
-                    Send Message
-                  </Button>
+                  <div className="space-y-2"><Label htmlFor="mensagem">Mensagem</Label><Textarea id="mensagem" required className="min-h-[150px]" placeholder="Como podemos ajudar?" value={form.mensagem} onChange={(e) => setForm({ ...form, mensagem: e.target.value })} /></div>
+                  <Button type="submit" disabled={loading} className="w-full sm:w-auto bg-teal-600 hover:bg-teal-700">{loading ? <><Loader2 className="size-4 mr-2 animate-spin" /> Enviando...</> : "Enviar mensagem"}</Button>
                 </form>
               )}
             </CardContent>
           </Card>
         </div>
 
-        <div>
-          <Card>
-            <CardContent className="p-6">
-              <h2 className="text-xl font-semibold mb-6">Contact Information</h2>
-
-              <div className="space-y-6">
-                <div className="flex items-start gap-3">
-                  <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
-                    <MapPin className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium">Address</h3>
-                    <address className="not-italic text-muted-foreground">
-                      123 Pet Street
-                      <br />
-                      Dogville, NY 10001
-                      <br />
-                      United States
-                    </address>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
-                    <Phone className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium">Phone</h3>
-                    <p className="text-muted-foreground">
-                      <a href="tel:+11234567890" className="hover:text-primary">
-                        +1 (123) 456-7890
-                      </a>
-                    </p>
-                    <p className="text-muted-foreground">
-                      <a href="tel:+18005551234" className="hover:text-primary">
-                        +1 (800) 555-1234
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
-                    <Mail className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium">Email</h3>
-                    <p className="text-muted-foreground">
-                      <a href="mailto:info@petdo.com" className="hover:text-primary">
-                        info@petdo.com
-                      </a>
-                    </p>
-                    <p className="text-muted-foreground">
-                      <a href="mailto:support@petdo.com" className="hover:text-primary">
-                        support@petdo.com
-                      </a>
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0">
-                    <Clock className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-medium">Business Hours</h3>
-                    <p className="text-muted-foreground">Monday - Friday: 9am - 6pm</p>
-                    <p className="text-muted-foreground">Saturday: 10am - 4pm</p>
-                    <p className="text-muted-foreground">Sunday: Closed</p>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <div className="mt-6">
-            <Card>
-              <CardContent className="p-6">
-                <h2 className="text-xl font-semibold mb-4">Follow Us</h2>
-                <div className="flex gap-4">
-                  <a
-                    href="#"
-                    className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-5 w-5"
-                    >
-                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-                    </svg>
-                    <span className="sr-only">Facebook</span>
-                  </a>
-                  <a
-                    href="#"
-                    className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-5 w-5"
-                    >
-                      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                    </svg>
-                    <span className="sr-only">Instagram</span>
-                  </a>
-                  <a
-                    href="#"
-                    className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-5 w-5"
-                    >
-                      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
-                    </svg>
-                    <span className="sr-only">Twitter</span>
-                  </a>
-                  <a
-                    href="#"
-                    className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary hover:bg-primary hover:text-primary-foreground transition-colors"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="24"
-                      height="24"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="h-5 w-5"
-                    >
-                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                      <rect x="2" y="9" width="4" height="12"></rect>
-                      <circle cx="4" cy="4" r="2"></circle>
-                    </svg>
-                    <span className="sr-only">LinkedIn</span>
-                  </a>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </div>
-
-      {/* Map Section */}
-      <div className="mt-12">
-        <h2 className="text-2xl font-semibold mb-6">Find Us</h2>
-        <div className="h-[400px] bg-muted rounded-lg overflow-hidden relative">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <p className="text-muted-foreground">Map would be displayed here</p>
-          </div>
+        <div className="space-y-6">
+          <Card><CardContent className="p-6">
+            <h2 className="text-xl font-semibold mb-6">Informações de contato</h2>
+            <div className="space-y-6">
+              <div className="flex items-start gap-3"><div className="size-10 rounded-full bg-teal-600/10 flex items-center justify-center text-teal-600 shrink-0"><Mail className="size-5" /></div>
+                <div><h3 className="font-medium">E-mail</h3><a href="mailto:contato@estevamsouza.com.br" className="text-muted-foreground hover:text-teal-600">contato@estevamsouza.com.br</a></div></div>
+              <div className="flex items-start gap-3"><div className="size-10 rounded-full bg-teal-600/10 flex items-center justify-center text-teal-600 shrink-0"><Phone className="size-5" /></div>
+                <div><h3 className="font-medium">Atendimento</h3><p className="text-muted-foreground">Suporte por chat e e-mail no painel</p></div></div>
+              <div className="flex items-start gap-3"><div className="size-10 rounded-full bg-teal-600/10 flex items-center justify-center text-teal-600 shrink-0"><Clock className="size-5" /></div>
+                <div><h3 className="font-medium">Horário</h3><p className="text-muted-foreground">Segunda a sexta: 9h às 18h</p><p className="text-muted-foreground">Sábado: 9h às 13h</p></div></div>
+              <div className="flex items-start gap-3"><div className="size-10 rounded-full bg-teal-600/10 flex items-center justify-center text-teal-600 shrink-0"><MapPin className="size-5" /></div>
+                <div><h3 className="font-medium">Atuação</h3><p className="text-muted-foreground">100% online, atendendo clínicas em todo o Brasil</p></div></div>
+            </div>
+          </CardContent></Card>
+          <Card><CardContent className="p-6">
+            <h2 className="text-lg font-semibold mb-2">Prefere começar agora?</h2>
+            <p className="text-sm text-muted-foreground mb-4">Crie sua conta gratuita e teste o VetCRM sem compromisso.</p>
+            <Button asChild className="w-full bg-teal-600 hover:bg-teal-700"><Link href="/register">Criar conta grátis</Link></Button>
+          </CardContent></Card>
         </div>
       </div>
     </div>

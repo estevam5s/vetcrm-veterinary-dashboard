@@ -1,0 +1,99 @@
+{
+  "target": "VetCRM (vetcrm-saas.vercel.app) — pós-remediação",
+  "score": 85,
+  "grade": "B",
+  "count": {
+    "medium": 1,
+    "low": 5,
+    "info": 7
+  },
+  "findings": [
+    {
+      "type": "deps",
+      "severity": "medium",
+      "name": "Deps moderate: 2",
+      "note": "npm audit fix"
+    },
+    {
+      "type": "header",
+      "severity": "low",
+      "name": "CSP fraca",
+      "note": "CSP permite unsafe-inline/eval sem nonce"
+    },
+    {
+      "type": "header",
+      "severity": "low",
+      "name": "CORS aberto",
+      "note": "ACAO=* "
+    },
+    {
+      "type": "secret",
+      "name": "Supabase service_role JWT",
+      "severity": "low",
+      "file": ".env.local",
+      "line": 8,
+      "match": "eyJhbGciOiJI…(219 chars)",
+      "note": "gitignored (não vai ao repo) — mitigado; ainda assim mover p/ env/secret manager e verificar histórico git"
+    },
+    {
+      "type": "secret",
+      "name": "Stripe restricted key",
+      "severity": "low",
+      "file": ".env.local",
+      "line": 13,
+      "match": "rk_live_51QI…(107 chars)",
+      "note": "gitignored (não vai ao repo) — mitigado; ainda assim mover p/ env/secret manager e verificar histórico git"
+    },
+    {
+      "type": "secret",
+      "name": "Stripe webhook secret",
+      "severity": "low",
+      "file": ".env.local",
+      "line": 9,
+      "match": "whsec_tE42Qo…(38 chars)",
+      "note": "gitignored (não vai ao repo) — mitigado; ainda assim mover p/ env/secret manager e verificar histórico git"
+    },
+    {
+      "type": "endpoint",
+      "severity": "info",
+      "name": "Webhook valida assinatura: /api/webhook",
+      "note": "rejeita sem assinatura (400) — OK"
+    },
+    {
+      "type": "supabase",
+      "severity": "info",
+      "name": "Tabela acessível (0 linhas): profiles",
+      "note": "200 sem linhas — RLS provavelmente OK (ou vazia)"
+    },
+    {
+      "type": "supabase",
+      "severity": "info",
+      "name": "Tabela acessível (0 linhas): subscriptions",
+      "note": "200 sem linhas — RLS provavelmente OK (ou vazia)"
+    },
+    {
+      "type": "supabase",
+      "severity": "info",
+      "name": "Tabela acessível (0 linhas): payments",
+      "note": "200 sem linhas — RLS provavelmente OK (ou vazia)"
+    },
+    {
+      "type": "supabase",
+      "severity": "info",
+      "name": "Tabela acessível (0 linhas): api_keys",
+      "note": "200 sem linhas — RLS provavelmente OK (ou vazia)"
+    },
+    {
+      "type": "supabase",
+      "severity": "info",
+      "name": "Tabela acessível (0 linhas): audit_logs",
+      "note": "200 sem linhas — RLS provavelmente OK (ou vazia)"
+    },
+    {
+      "type": "supabase",
+      "severity": "info",
+      "name": "Resumo Supabase",
+      "note": "5 tabelas candidatas acessíveis, 0 com LEITURA anônima de dados"
+    }
+  ]
+}

@@ -1,117 +1,262 @@
-# VetCRM - Veterinary Clinic Management System
+<div align="center">
 
-A comprehensive CRM solution for veterinary clinics built with Next.js, Tailwind CSS, and shadcn/ui.
+<img src="public/brand-logo.png" alt="VetCRM" width="130" />
 
-## Features
+# VetCRM — Gestão Completa para Clínicas Veterinárias
 
-### Dashboard
-- Overview of key metrics (total pets, owners, today's appointments)
-- Recent appointments list
-- Quick action buttons for common tasks
+**Do agendamento ao prontuário: centralize tutores, pets, consultas, histórico clínico e a rotina financeira da sua clínica veterinária em um único painel operacional — com assistente de IA, cobrança recorrente e administração completa.**
 
-### Pets Management
-- Full CRUD operations for pet records
-- Filter by species (All, Dogs, Cats, Birds, Rabbits, Other)
-- Detailed pet profiles with medical history
-- Link pets to their owners
+O **VetCRM** conecta o site institucional da clínica ao dashboard operacional para que recepção, veterinários e gestão trabalhem sobre a mesma fonte de dados: pacientes rastreáveis, prontuário eletrônico organizado, agenda visível para a equipe e billing recorrente via Stripe — tudo auditável, seguro e pronto para receber clientes pagantes.
 
-### Owners/Clients
-- Contact directory with search functionality
-- View linked pets and appointment history
-- Add notes and communication records
+🔗 **Produção:** [vetcrm-saas.vercel.app](https://vetcrm-saas.vercel.app)
 
-### Appointments
-- Schedule and manage appointments
-- Filter by status (Scheduled, Confirmed, In Progress, Completed, Cancelled)
-- Filter by type (Checkup, Vaccination, Surgery, Dental, Emergency, Grooming, Follow-up)
-- Quick status updates
+<br/>
 
-### Medical Records
-- Comprehensive medical record management
-- Record types: Vaccination, Diagnosis, Prescription, Surgery, Lab Result, Treatment
-- Link records to pets with full history tracking
+![Next.js](https://img.shields.io/badge/Next.js_15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Radix UI](https://img.shields.io/badge/Radix_UI-161618?style=for-the-badge&logo=radixui&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deploy_Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 
-### AI Assistant
-- Built-in chatbot powered by Vercel AI SDK and AI Gateway
-- Configurable model selection (Claude Opus 4.5 default, Claude Sonnet 4, GPT-4o, and more)
-- Adjustable temperature and custom system prompts
-- Veterinary clinic context for relevant assistance
+</div>
 
-## Tech Stack
+---
 
-- **Framework**: Next.js 15 (App Router)
-- **Styling**: Tailwind CSS v4
-- **UI Components**: shadcn/ui
-- **State Management**: SWR
-- **AI**: Vercel AI SDK with AI Gateway
-- **Icons**: Lucide React
+## 📑 Sumário
 
-## Project Structure
+1. [O que é o VetCRM](#-o-que-é-o-vetcrm)
+2. [É um SaaS ou Micro-SaaS?](#-é-um-saas-ou-micro-saas)
+3. [Para quem serve](#-para-quem-serve)
+4. [Funcionalidades — Site público](#-funcionalidades--site-público)
+5. [Funcionalidades — Dashboard operacional](#-funcionalidades--dashboard-operacional)
+6. [Assistente de IA](#-assistente-de-ia)
+7. [Planos e billing (Stripe)](#-planos-e-billing-stripe)
+8. [Administração](#-administração)
+9. [Arquitetura](#-arquitetura)
+10. [Stack tecnológica](#-stack-tecnológica)
+11. [Estrutura de pastas](#-estrutura-de-pastas)
+12. [Modelo de dados](#-modelo-de-dados-supabase)
+13. [Rotas da aplicação](#-rotas-da-aplicação)
+14. [Variáveis de ambiente](#-variáveis-de-ambiente)
+15. [Como rodar localmente](#-como-rodar-localmente)
+16. [Deploy](#-deploy)
+17. [Scripts](#-scripts)
+18. [Segurança](#-segurança)
+19. [Roadmap](#-roadmap)
+20. [Licença](#-licença)
+
+---
+
+## 🎯 O que é o VetCRM
+
+O **VetCRM** é um sistema de gestão (CRM) construído especificamente para **clínicas e consultórios veterinários**. Ele resolve a dor real de operar uma clínica com informação espalhada em cadernos, planilhas e mensagens: centraliza **tutores (donos), pets, agendamentos, prontuário eletrônico e financeiro** em uma plataforma única, com controle de acesso, auditoria e cobrança de assinatura embutida.
+
+É um produto SaaS de verdade — não uma demo: tem site institucional público, fluxo de cadastro/login com 2FA, planos pagos recorrentes via Stripe, painel administrativo e observabilidade. Cada clínica é um cliente pagante com seus próprios dados isolados por RLS no Supabase.
+
+## 💠 É um SaaS ou Micro-SaaS?
+
+**SaaS vertical (nicho veterinário).** Diferente de um micro-SaaS de função única, o VetCRM cobre o ciclo operacional completo de uma clínica: recepção → agenda → atendimento → prontuário → cobrança → relatórios. É multi-tenant (cada conta/clínica isolada), com planos escalonados por porte da operação.
+
+## 👥 Para quem serve
+
+- **Consultórios individuais** — 1 veterinário que precisa organizar pacientes e histórico.
+- **Clínicas** — equipes com recepção + vários veterinários compartilhando a agenda.
+- **Redes** — múltiplas unidades com papéis, permissões e auditoria (plano Enterprise).
+
+## 🌐 Funcionalidades — Site público
+
+- **Landing institucional** apresentando a proposta (pacientes rastreáveis, histórico organizado, rotina da equipe visível).
+- **Página de preços** (`/preco`) com os planos e ciclos mensal/anual.
+- **Loja / e-commerce** (`/shop`, `/category/[slug]`, `/cart`, `/checkout`) para produtos e itens da clínica.
+- **Institucionais**: sobre (`/about`), changelog (`/changelog`), contato (`/contact`).
+- **Autenticação**: cadastro (`/register`), login (`/login`), recuperação de senha (`/forgot-password`) e **2FA** via gateway externo.
+
+## 🩺 Funcionalidades — Dashboard operacional
+
+- **Dashboard** com indicadores da operação.
+- **Pets** (`/pets`, `/pets/[id]`) — cadastro completo do paciente, ficha e histórico.
+- **Tutores / Owners** (`/owners`, `/owners/[id]`) — donos, contatos e vínculo com os pets.
+- **Agendamentos** (`/appointments`) — agenda da equipe, status e acompanhamento.
+- **Prontuário eletrônico** (`/medical-records`) — registros clínicos completos e auditáveis.
+- **Assistente de IA** (`/assistant`) — consultas em linguagem natural sobre a operação.
+- **Conta e configurações** (`/account`, `/settings`, `/2fa`) — perfil, segurança e preferências.
+- **Plano e billing** (`/plan`, `/billing`) — assinatura, ciclo e portal de cobrança.
+- **Onboarding** (`/onboarding`) — primeira configuração guiada.
+- **Suporte** (`/support`) — canal de mensagens de suporte.
+
+## 🤖 Assistente de IA
+
+O VetCRM embarca um assistente (rota `/assistant` + API `/api/chat`) construído com o **AI SDK** (`@ai-sdk/react`), configurável em `vet_agent_settings`. Ele responde perguntas sobre pacientes, histórico e rotina, acelerando a recepção e o atendimento.
+
+## 💳 Planos e billing (Stripe)
+
+Assinatura recorrente com **período de teste** (`TRIAL_DAYS`) e três planos (mensal/anual):
+
+| Plano | Mensal | Foco |
+|---|---|---|
+| **Starter** | R$ 129/mês | Consultórios: até 3 usuários e 500 pets, prontuário e financeiro básico |
+| **Pro** | R$ 249/mês | Clínicas: até 10 usuários, pets ilimitados, relatórios avançados, API |
+| **Enterprise** | R$ 599/mês | Redes: usuários ilimitados, papéis/permissões, auditoria e suporte dedicado |
+
+Fluxo: `POST /api/checkout` cria a sessão Stripe Checkout → `POST /api/webhook` (assinado com `STRIPE_WEBHOOK_SECRET`) sincroniza a assinatura no Supabase → `/api/portal` abre o portal de cobrança do cliente. Status e limites são lidos em `/api/subscription`.
+
+## 🛠️ Administração
+
+Painel `/admin/[[...slug]]` (catch-all) restrito ao `NEXT_PUBLIC_ADMIN_EMAIL`, com visão de clientes, finanças (`saas_finance`), ofertas (`saas_offers`), produtos (`saas_products`), SEO (`seo_settings`), monitoramento (`monitoring_checks`), mensagens de suporte, logs de auditoria (`audit_logs`) e chaves de API (`api_keys`).
+
+## 🏗️ Arquitetura
 
 ```
-/app
-  /api/chat          # AI chat API route
-  /appointments      # Appointments page
-  /assistant         # AI assistant page
-  /medical-records   # Medical records page
-  /owners            # Owners management
-    /[id]            # Owner detail page
-  /pets              # Pets management
-    /[id]            # Pet detail page
-  /settings          # Settings page
-  page.tsx           # Dashboard
-
-/components
-  /appointments      # Appointment components
-  /assistant         # AI assistant components
-  /dashboard         # Dashboard components
-  /medical-records   # Medical record components
-  /owners            # Owner components
-  /pets              # Pet components
-  /settings          # Settings components
-  /ui                # shadcn/ui components
-  app-header.tsx     # Header with breadcrumbs
-  app-layout.tsx     # Main layout wrapper
-  app-sidebar.tsx    # Desktop sidebar
-  mobile-nav.tsx     # Mobile navigation
-
-/lib
-  data-store.ts      # In-memory data store with CRUD operations
-  mock-data.ts       # Sample data for development
-  types.ts           # TypeScript type definitions
-  utils.ts           # Utility functions
+Navegador ──▶ Next.js App Router (SSR/RSC + Client Components)
+                 │
+                 ├─ Supabase (Postgres + Auth + RLS + Storage)
+                 ├─ Stripe (Checkout, Billing Portal, Webhooks)
+                 ├─ AI SDK (assistente /api/chat)
+                 └─ Gateway 2FA externo (NEXT_PUBLIC_TFA_GATEWAY)
 ```
 
-## Getting Started
+- **Front + Back**: Next.js (App Router) com Server Actions e Route Handlers (`app/api/*`).
+- **Dados/Auth**: Supabase Postgres com Row Level Security; `SUPABASE_SERVICE_ROLE` só no servidor.
+- **Pagamentos**: Stripe com webhooks idempotentes que gravam `payments` e o status da assinatura em `profiles`.
 
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-4. Open [http://localhost:3000](http://localhost:3000)
+## 🧰 Stack tecnológica
 
-## Database Integration
+- **Next.js 15** (App Router, RSC) · **React 19** · **TypeScript**
+- **Tailwind CSS** + **Radix UI** (design system acessível: dialog, dropdown, tabs, tooltip…)
+- **Supabase** (Postgres, Auth, RLS, Storage)
+- **Stripe** (assinaturas, portal, webhooks)
+- **AI SDK** (`@ai-sdk/react`) para o assistente
+- **React Hook Form** + Zod (`@hookform/resolvers`) nos formulários
+- **Vercel** para deploy
 
-This project uses an in-memory data store for demonstration. To connect to a real database:
+## 📁 Estrutura de pastas
 
-1. Add a database integration (Supabase, Neon, etc.) via the Vercel dashboard
-2. Replace the mock data store functions in `/lib/data-store.ts` with actual database queries
-3. Create the necessary database tables using the types defined in `/lib/types.ts`
+```
+sistema/
+├── app/                    # App Router
+│   ├── (site)/             # site público (landing, preço, shop, checkout, about…)
+│   ├── (auth)/             # login, register
+│   ├── api/                # webhook, checkout, portal, subscription, chat, track, admin
+│   ├── pets/ owners/ appointments/ medical-records/
+│   ├── assistant/ dashboard/ billing/ plan/ account/ settings/ 2fa/ onboarding/ support/
+│   └── admin/[[...slug]]/  # painel administrativo
+├── components/             # UI (Radix) e componentes de domínio
+├── data/                   # dados estáticos/seed
+├── hooks/                  # hooks reutilizáveis
+├── lib/                    # supabase, stripe, saas helpers
+├── public/                 # assets (brand-logo.png, icon.png)
+├── styles/                 # estilos globais
+└── supabase/               # migrations/SQL
+```
 
-## AI Assistant Configuration
+## 🗃️ Modelo de dados (Supabase)
 
-The AI assistant uses the Vercel AI Gateway, which requires no additional API key setup. To customize:
+| Tabela | Papel |
+|---|---|
+| `vet_owners` | tutores (donos) — contato e dados |
+| `vet_pets` | pacientes — espécie, raça, vínculo com owner |
+| `vet_appointments` | agendamentos — data, status, responsável |
+| `vet_medical_records` | prontuário eletrônico |
+| `vet_agent_settings` | configuração do assistente de IA |
+| `profiles` | usuário + plano + `stripe_customer_id` |
+| `payments` | histórico de cobranças (webhook) |
+| `saas_products` / `saas_offers` / `saas_finance` | catálogo, ofertas e finanças |
+| `support_messages` | mensagens de suporte |
+| `audit_logs` / `login_attempts` / `signup_log` | auditoria e segurança |
+| `api_keys` | chaves de API por conta |
+| `monitoring_checks` / `visitor_events` / `seo_settings` | observabilidade, analytics e SEO |
 
-1. Navigate to Settings > AI Assistant Settings
-2. Select your preferred model
-3. Adjust the temperature (0 = deterministic, 1 = creative)
-4. Modify the system prompt for specialized behavior
+> Todas as tabelas de dados de clínica são protegidas por **RLS**; o acesso privilegiado usa `SUPABASE_SERVICE_ROLE` apenas em rotas de servidor.
 
-## License
+## 🧭 Rotas da aplicação
 
-MIT
+- **Site**: `/`, `/about`, `/preco`, `/changelog`, `/contact`, `/shop`, `/category/[slug]`, `/cart`, `/checkout`, `/checkout/review`, `/checkout/success`
+- **Auth**: `/login`, `/register`, `/forgot-password`, `/2fa`
+- **App**: `/dashboard`, `/pets`, `/pets/[id]`, `/owners`, `/owners/[id]`, `/appointments`, `/medical-records`, `/assistant`, `/account`, `/settings`, `/plan`, `/billing`, `/onboarding`, `/support`
+- **Admin**: `/admin/[[...slug]]`
+- **API**: `/api/webhook`, `/api/checkout`, `/api/portal`, `/api/subscription`, `/api/chat`, `/api/track`, `/api/admin`, `/api/signup-check`
+
+## 🔐 Variáveis de ambiente
+
+```env
+# App
+NEXT_PUBLIC_APP_NAME=VetCRM
+APP_NAME=VetCRM
+NEXT_PUBLIC_SITE_URL=https://vetcrm-saas.vercel.app
+NEXT_PUBLIC_ADMIN_EMAIL=admin@exemplo.com
+TRIAL_DAYS=7
+
+# Supabase
+NEXT_PUBLIC_SUPABASE_URL=...
+NEXT_PUBLIC_SUPABASE_ANON_KEY=...
+SUPABASE_URL=...
+SUPABASE_SERVICE_ROLE=...
+
+# Stripe
+STRIPE_SECRET_KEY=sk_live_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+
+# Segurança / anti-abuso
+NEXT_PUBLIC_TFA_GATEWAY=...
+SIGNUP_MAX_PER_IP=...
+SIGNUP_WINDOW_DAYS=...
+```
+
+## ▶️ Como rodar localmente
+
+```bash
+# 1. dependências
+npm install
+
+# 2. variáveis de ambiente
+cp .env.example .env.local   # e preencha (Supabase, Stripe, etc.)
+
+# 3. banco: aplique as migrations em supabase/ no seu projeto Supabase
+
+# 4. desenvolvimento
+npm run dev                  # http://localhost:3000
+
+# (opcional) webhooks Stripe locais
+stripe listen --forward-to localhost:3000/api/webhook
+```
+
+## 🚀 Deploy
+
+Deploy na **Vercel** (`npm run build`). Configure as variáveis de ambiente no projeto, aponte o **webhook da Stripe** para `https://<seu-domínio>/api/webhook` e adicione a URL de produção às **Redirect URLs** do Supabase Auth.
+
+## 📜 Scripts
+
+| Script | Ação |
+|---|---|
+| `npm run dev` | ambiente de desenvolvimento |
+| `npm run build` | build de produção |
+| `npm run start` | sobe o build |
+| `npm run lint` | ESLint |
+
+## 🛡️ Segurança
+
+- **RLS** em todas as tabelas de dados por conta/clínica.
+- **2FA** no login via gateway dedicado.
+- **Anti-abuso** no cadastro (`SIGNUP_MAX_PER_IP` / `SIGNUP_WINDOW_DAYS`) e `login_attempts`.
+- **Webhooks Stripe assinados** (`STRIPE_WEBHOOK_SECRET`) e `service_role` restrito ao servidor.
+- **Auditoria** completa (`audit_logs`) e chaves de API por conta (`api_keys`).
+
+## 🗺️ Roadmap
+
+- Lembretes automáticos de consulta (e-mail/WhatsApp)
+- Módulo financeiro avançado e DRE por unidade
+- App móvel para veterinários em campo
+- Integrações (laboratórios, meios de pagamento locais)
+
+## 📄 Licença
+
+Projeto proprietário. Todos os direitos reservados ao autor.
+
+---
+
+<div align="center">
+Feito com ❤ para clínicas veterinárias · <a href="https://vetcrm-saas.vercel.app">vetcrm-saas.vercel.app</a>
+</div>

@@ -1,52 +1,52 @@
 import React from "react"
+import ChatWidgetMount from "@/components/ChatWidgetMount";
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://vetcrm-saas.vercel.app'
+const DESC = 'SaaS de gestão veterinária: pets, tutores, agenda, prontuários e assistente de IA. Comece grátis, sem cartão de crédito.'
+
 export const metadata: Metadata = {
-  title: 'PetDo VetCRM',
-  description: 'Public pet shop site and veterinary clinic dashboard in one application.',
-  generator: 'v0.app',
-  icons: {
-    icon: [
-      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
-    ],
-    apple: '/apple-touch-icon.png',
-  },
+  metadataBase: new URL(SITE),
+  title: { default: 'VetCRM — Gestão completa para clínicas veterinárias', template: '%s · VetCRM' },
+  description: DESC,
+  keywords: ['gestão veterinária', 'software clínica veterinária', 'prontuário veterinário', 'agenda pet', 'CRM veterinário', 'VetCRM'],
+  applicationName: 'VetCRM',
+  generator: 'Next.js',
+  alternates: { canonical: '/' },
+  robots: { index: true, follow: true },
+  icons: { icon: "/brand-logo.png", shortcut: "/brand-logo.png", apple: "/brand-logo.png" },
   openGraph: {
     type: 'website',
-    title: 'PetDo VetCRM',
-    description: 'Public pet shop site and veterinary clinic dashboard in one application.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'VetCRM Dashboard Preview',
-      },
-    ],
+    siteName: 'VetCRM',
+    locale: 'pt_BR',
+    url: SITE,
+    title: 'VetCRM — Gestão completa para clínicas veterinárias',
+    description: DESC,
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'VetCRM — gestão veterinária' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'PetDo VetCRM',
-    description: 'Public pet shop site and veterinary clinic dashboard in one application.',
+    title: 'VetCRM — Gestão completa para clínicas veterinárias',
+    description: DESC,
     images: ['/og-image.png'],
   },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR">
       <body className={`font-sans antialiased`}>
         {children}
         <Analytics />
-      </body>
+        {/* Pixel de visitas (módulo Visitantes / Globo do admin) */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var i=new Image();i.src="/api/track?p=vetcrm&path="+encodeURIComponent(location.pathname)+(document.referrer?"&src="+encodeURIComponent(document.referrer):"");}catch(e){}})();`,
+          }}
+        />
+      <ChatWidgetMount appName="VetCRM" accent="#16a34a" /></body>
     </html>
   )
 }

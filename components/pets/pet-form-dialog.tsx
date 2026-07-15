@@ -5,6 +5,7 @@ import React from "react"
 import { useState, useEffect } from 'react'
 import { addPet, updatePet, useOwners } from '@/lib/data-store'
 import type { Pet } from '@/lib/types'
+import { PetAvatar } from '@/components/avatars'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -32,12 +33,12 @@ interface PetFormDialogProps {
 }
 
 const speciesOptions: { value: Pet['species']; label: string }[] = [
-  { value: 'dog', label: 'Dog' },
-  { value: 'cat', label: 'Cat' },
-  { value: 'bird', label: 'Bird' },
-  { value: 'rabbit', label: 'Rabbit' },
-  { value: 'reptile', label: 'Reptile' },
-  { value: 'other', label: 'Other' },
+  { value: 'dog', label: 'Cão' },
+  { value: 'cat', label: 'Gato' },
+  { value: 'bird', label: 'Ave' },
+  { value: 'rabbit', label: 'Coelho' },
+  { value: 'reptile', label: 'Réptil' },
+  { value: 'other', label: 'Outro' },
 ]
 
 export function PetFormDialog({ open, onOpenChange, pet }: PetFormDialogProps) {
@@ -52,6 +53,7 @@ export function PetFormDialog({ open, onOpenChange, pet }: PetFormDialogProps) {
     weight: '',
     ownerId: '',
     notes: '',
+    imageUrl: '',
   })
 
   useEffect(() => {
@@ -64,6 +66,7 @@ export function PetFormDialog({ open, onOpenChange, pet }: PetFormDialogProps) {
         weight: pet.weight?.toString() || '',
         ownerId: pet.ownerId || '',
         notes: pet.notes || '',
+        imageUrl: pet.imageUrl || '',
       })
     } else {
       setFormData({
@@ -74,6 +77,7 @@ export function PetFormDialog({ open, onOpenChange, pet }: PetFormDialogProps) {
         weight: '',
         ownerId: owners[0]?.id || '',
         notes: '',
+        imageUrl: '',
       })
     }
   }, [pet, owners])
@@ -89,6 +93,7 @@ export function PetFormDialog({ open, onOpenChange, pet }: PetFormDialogProps) {
       weight: parseFloat(formData.weight) || 0,
       ownerId: formData.ownerId,
       notes: formData.notes,
+      imageUrl: formData.imageUrl || undefined,
     }
 
     if (isEditing && pet) {
@@ -104,29 +109,29 @@ export function PetFormDialog({ open, onOpenChange, pet }: PetFormDialogProps) {
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto backdrop-blur-sm">
         <DialogHeader>
-          <DialogTitle>{isEditing ? 'Edit Pet' : 'Add New Pet'}</DialogTitle>
+          <DialogTitle>{isEditing ? 'Editar pet' : 'Novo pet'}</DialogTitle>
           <DialogDescription>
             {isEditing
-              ? 'Update the pet information below.'
-              : 'Enter the details for the new pet.'}
+              ? 'Atualize as informações do pet abaixo.'
+              : 'Preencha os dados do novo pet.'}
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="name">Name</Label>
+              <Label htmlFor="name">Nome</Label>
               <Input
                 id="name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder="Pet's name"
+                placeholder="Nome do pet"
                 required
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="species">Species</Label>
+              <Label htmlFor="species">Espécie</Label>
               <Select
                 value={formData.species}
                 onValueChange={(value: Pet['species']) =>
@@ -203,21 +208,35 @@ export function PetFormDialog({ open, onOpenChange, pet }: PetFormDialogProps) {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="notes">Notes</Label>
+            <Label htmlFor="imageUrl">Foto do pet (URL — opcional)</Label>
+            <div className="flex items-center gap-3">
+              <PetAvatar pet={{ name: formData.name || 'Pet', species: formData.species, imageUrl: formData.imageUrl || undefined }} size={44} />
+              <Input
+                id="imageUrl"
+                value={formData.imageUrl}
+                onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
+                placeholder="https://..."
+              />
+            </div>
+            <p className="text-xs text-muted-foreground">Sem foto? Mostramos um avatar colorido pela espécie automaticamente.</p>
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="notes">Observações</Label>
             <Textarea
               id="notes"
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              placeholder="Any additional notes about the pet..."
+              placeholder="Observações adicionais sobre o pet..."
               rows={3}
             />
           </div>
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              Cancel
+              Cancelar
             </Button>
-            <Button type="submit">{isEditing ? 'Save Changes' : 'Add Pet'}</Button>
+            <Button type="submit" className="bg-teal-600 hover:bg-teal-700">{isEditing ? 'Salvar alterações' : 'Adicionar pet'}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

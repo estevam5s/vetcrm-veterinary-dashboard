@@ -34,12 +34,12 @@ const recordTypeIcons: Record<string, React.ComponentType<{ className?: string }
 }
 
 const recordTypeLabels: Record<string, string> = {
-  vaccination: 'Vaccination',
-  diagnosis: 'Diagnosis',
-  prescription: 'Prescription',
-  procedure: 'Procedure',
-  'lab-result': 'Lab Result',
-  note: 'Note',
+  vaccination: 'Vacinação',
+  diagnosis: 'Diagnóstico',
+  prescription: 'Receita',
+  procedure: 'Procedimento',
+  'lab-result': 'Exame laboratorial',
+  note: 'Anotação',
 }
 
 export function MedicalRecordsContent() {
@@ -64,19 +64,19 @@ export function MedicalRecordsContent() {
     .sort((a, b) => b.date.localeCompare(a.date))
 
   const typeOptions: { value: TypeFilter; label: string }[] = [
-    { value: 'all', label: 'All Types' },
-    { value: 'vaccination', label: 'Vaccination' },
-    { value: 'diagnosis', label: 'Diagnosis' },
-    { value: 'prescription', label: 'Prescription' },
-    { value: 'procedure', label: 'Procedure' },
-    { value: 'lab-result', label: 'Lab Result' },
-    { value: 'note', label: 'Note' },
+    { value: 'all', label: "Todos os tipos" },
+    { value: 'vaccination', label: "Vacinação" },
+    { value: 'diagnosis', label: "Diagnóstico" },
+    { value: 'prescription', label: "Receita" },
+    { value: 'procedure', label: "Procedimento" },
+    { value: 'lab-result', label: "Exame laboratorial" },
+    { value: 'note', label: "Anotação" },
   ]
 
   if (isLoading) {
     return (
       <div className="flex items-center justify-center p-8">
-        <div className="animate-pulse text-muted-foreground">Loading medical records...</div>
+        <div className="animate-pulse text-muted-foreground">Carregando prontuários...</div>
       </div>
     )
   }
@@ -85,12 +85,12 @@ export function MedicalRecordsContent() {
     <div className="p-4 md:p-6 space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Medical Records</h1>
-          <p className="text-muted-foreground">View and manage patient medical history</p>
+          <h1 className="text-2xl font-bold tracking-tight">Prontuários</h1>
+          <p className="text-muted-foreground">Consulte e gerencie o histórico clínico dos pacientes</p>
         </div>
         <Button onClick={() => setDialogOpen(true)}>
           <Plus className="size-4 mr-2" />
-          Add Record
+          Novo prontuário
         </Button>
       </div>
 
@@ -98,13 +98,13 @@ export function MedicalRecordsContent() {
         <CardHeader className="pb-4">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <CardTitle>Patient Records</CardTitle>
-              <CardDescription>{filteredRecords.length} records on file</CardDescription>
+              <CardTitle>Prontuários</CardTitle>
+              <CardDescription>{filteredRecords.length} registros</CardDescription>
             </div>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder="Search records..."
+                placeholder="Buscar prontuários..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="pl-9 w-full sm:w-64"
@@ -132,11 +132,11 @@ export function MedicalRecordsContent() {
           {filteredRecords.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12 text-center">
               <FileText className="size-12 text-muted-foreground/50 mb-4" />
-              <h3 className="text-lg font-medium">No records found</h3>
+              <h3 className="text-lg font-medium">Nenhum prontuário encontrado</h3>
               <p className="text-muted-foreground">
                 {searchQuery || typeFilter !== 'all'
-                  ? 'Try adjusting your filters'
-                  : 'Add medical records to track patient history'}
+                  ? 'Tente ajustar os filtros'
+                  : 'Adicione prontuários para acompanhar o histórico do paciente'}
               </p>
             </div>
           ) : (

@@ -32,20 +32,20 @@ interface AppointmentFormDialogProps {
 }
 
 const typeOptions: { value: Appointment['type']; label: string }[] = [
-  { value: 'checkup', label: 'Checkup' },
-  { value: 'vaccination', label: 'Vaccination' },
-  { value: 'surgery', label: 'Surgery' },
-  { value: 'grooming', label: 'Grooming' },
-  { value: 'emergency', label: 'Emergency' },
-  { value: 'follow-up', label: 'Follow-up' },
+  { value: 'checkup', label: "Check-up" },
+  { value: 'vaccination', label: "Vacinação" },
+  { value: 'surgery', label: "Cirurgia" },
+  { value: 'grooming', label: "Banho e tosa" },
+  { value: 'emergency', label: "Emergência" },
+  { value: 'follow-up', label: "Retorno" },
 ]
 
 const statusOptions: { value: Appointment['status']; label: string }[] = [
-  { value: 'scheduled', label: 'Scheduled' },
-  { value: 'confirmed', label: 'Confirmed' },
-  { value: 'in-progress', label: 'In Progress' },
-  { value: 'completed', label: 'Completed' },
-  { value: 'cancelled', label: 'Cancelled' },
+  { value: 'scheduled', label: "Agendado" },
+  { value: 'confirmed', label: "Confirmado" },
+  { value: 'in-progress', label: "Em andamento" },
+  { value: 'completed', label: "Concluído" },
+  { value: 'cancelled', label: "Cancelado" },
 ]
 
 const veterinarians = [
@@ -127,11 +127,11 @@ export function AppointmentFormDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto backdrop-blur-sm">
         <DialogHeader>
-          <DialogTitle>{isEditing ? 'Edit Appointment' : 'Schedule Appointment'}</DialogTitle>
+          <DialogTitle>{isEditing ? "Editar agendamento" : "Novo agendamento"}</DialogTitle>
           <DialogDescription>
             {isEditing
-              ? 'Update the appointment details below.'
-              : 'Fill in the details to schedule a new appointment.'}
+              ? 'Atualize os dados do agendamento abaixo.'
+              : 'Preencha os dados para criar um novo agendamento.'}
           </DialogDescription>
         </DialogHeader>
 
@@ -141,7 +141,7 @@ export function AppointmentFormDialog({
               <Label htmlFor="pet">Pet</Label>
               <Select value={formData.petId} onValueChange={handlePetChange}>
                 <SelectTrigger id="pet">
-                  <SelectValue placeholder="Select pet" />
+                  <SelectValue placeholder="Selecione o pet" />
                 </SelectTrigger>
                 <SelectContent>
                   {pets.map((pet) => (
@@ -154,13 +154,13 @@ export function AppointmentFormDialog({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="owner">Owner</Label>
+              <Label htmlFor="owner">Tutor</Label>
               <Select
                 value={formData.ownerId}
                 onValueChange={(value) => setFormData({ ...formData, ownerId: value })}
               >
                 <SelectTrigger id="owner">
-                  <SelectValue placeholder="Select owner" />
+                  <SelectValue placeholder="Selecione o tutor" />
                 </SelectTrigger>
                 <SelectContent>
                   {owners.map((owner) => (
@@ -173,7 +173,7 @@ export function AppointmentFormDialog({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="date">Date</Label>
+              <Label htmlFor="date">Data</Label>
               <Input
                 id="date"
                 type="date"
@@ -184,7 +184,7 @@ export function AppointmentFormDialog({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="time">Time</Label>
+              <Label htmlFor="time">Horário</Label>
               <Input
                 id="time"
                 type="time"
@@ -195,7 +195,7 @@ export function AppointmentFormDialog({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="type">Type</Label>
+              <Label htmlFor="type">Tipo</Label>
               <Select
                 value={formData.type}
                 onValueChange={(value: Appointment['type']) =>
@@ -203,7 +203,7 @@ export function AppointmentFormDialog({
                 }
               >
                 <SelectTrigger id="type">
-                  <SelectValue placeholder="Select type" />
+                  <SelectValue placeholder="Selecione o tipo" />
                 </SelectTrigger>
                 <SelectContent>
                   {typeOptions.map((option) => (
@@ -224,7 +224,7 @@ export function AppointmentFormDialog({
                 }
               >
                 <SelectTrigger id="status">
-                  <SelectValue placeholder="Select status" />
+                  <SelectValue placeholder="Selecione o status" />
                 </SelectTrigger>
                 <SelectContent>
                   {statusOptions.map((option) => (
@@ -238,13 +238,13 @@ export function AppointmentFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="veterinarian">Veterinarian</Label>
+            <Label htmlFor="veterinarian">Veterinário</Label>
             <Select
               value={formData.veterinarian}
               onValueChange={(value) => setFormData({ ...formData, veterinarian: value })}
             >
               <SelectTrigger id="veterinarian">
-                <SelectValue placeholder="Select veterinarian" />
+                <SelectValue placeholder="Selecione o veterinário" />
               </SelectTrigger>
               <SelectContent>
                 {veterinarians.map((vet) => (
@@ -257,21 +257,19 @@ export function AppointmentFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="notes">Notes</Label>
+            <Label htmlFor="notes">Observações</Label>
             <Textarea
               id="notes"
               value={formData.notes}
               onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              placeholder="Any additional notes for this appointment..."
+              placeholder="Observações adicionais deste atendimento..."
               rows={3}
             />
           </div>
 
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              Cancel
-            </Button>
-            <Button type="submit">{isEditing ? 'Save Changes' : 'Schedule'}</Button>
+            <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>Cancelar</Button>
+            <Button type="submit">{isEditing ? "Salvar alterações" : "Agendar"}</Button>
           </DialogFooter>
         </form>
       </DialogContent>

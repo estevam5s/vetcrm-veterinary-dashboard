@@ -44,9 +44,7 @@ export function MobileNav({ open, onOpenChange }: MobileNavProps) {
         <SheetHeader className="border-b px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <PawPrint className="size-5" />
-              </div>
+              <img src="/brand-logo.png" alt="VetCRM" className="size-9 rounded-lg object-contain" />
               <SheetTitle className="text-lg font-semibold">VetCRM</SheetTitle>
             </div>
             <Button

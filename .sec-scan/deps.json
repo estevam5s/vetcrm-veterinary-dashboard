@@ -1,0 +1,8 @@
+[
+  {
+    "type": "deps",
+    "severity": "medium",
+    "name": "Deps moderate: 2",
+    "note": "npm audit fix"
+  }
+]

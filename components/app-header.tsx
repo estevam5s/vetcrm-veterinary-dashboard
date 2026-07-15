@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { Home, Menu } from 'lucide-react'
+import { Home, Menu, PanelLeft } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   Breadcrumb,
@@ -21,6 +21,18 @@ export function AppHeader({ breadcrumbs = [] }: AppHeaderProps) {
 
   return (
     <header className="sticky top-0 z-40 flex h-14 items-center gap-4 border-b bg-background md:bg-background bg-sidebar text-sidebar-foreground md:text-foreground border-sidebar-border md:border-border px-4 md:px-6">
+      {/* Botão de esconder/mostrar a sidebar (desktop) */}
+      <Button
+        variant="ghost"
+        size="icon"
+        className="hidden md:inline-flex -ml-2"
+        onClick={toggleSidebar}
+        aria-label="Esconder ou mostrar menu"
+        title="Esconder/mostrar menu"
+      >
+        <PanelLeft className="size-5" />
+      </Button>
+
       {isMobile && (
         <Button
           variant="ghost"
@@ -32,7 +44,7 @@ export function AppHeader({ breadcrumbs = [] }: AppHeaderProps) {
           <Menu className="size-5" />
         </Button>
       )}
-      
+
       <Breadcrumb className="flex-1">
         <BreadcrumbList>
           <BreadcrumbLink href="/dashboard" className="font-semibold text-sidebar-primary md:text-primary">

@@ -32,12 +32,12 @@ interface MedicalRecordFormDialogProps {
 }
 
 const typeOptions: { value: MedicalRecord['type']; label: string }[] = [
-  { value: 'vaccination', label: 'Vaccination' },
-  { value: 'diagnosis', label: 'Diagnosis' },
-  { value: 'prescription', label: 'Prescription' },
-  { value: 'procedure', label: 'Procedure' },
-  { value: 'lab-result', label: 'Lab Result' },
-  { value: 'note', label: 'Note' },
+  { value: 'vaccination', label: 'Vacinação' },
+  { value: 'diagnosis', label: 'Diagnóstico' },
+  { value: 'prescription', label: 'Receita' },
+  { value: 'procedure', label: 'Procedimento' },
+  { value: 'lab-result', label: 'Exame laboratorial' },
+  { value: 'note', label: 'Anotação' },
 ]
 
 const veterinarians = [
@@ -85,22 +85,22 @@ export function MedicalRecordFormDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto backdrop-blur-sm">
         <DialogHeader>
-          <DialogTitle>Add Medical Record</DialogTitle>
+          <DialogTitle>Novo prontuário</DialogTitle>
           <DialogDescription>
-            Create a new medical record for a patient.
+            Crie um novo prontuário para um paciente.
           </DialogDescription>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="space-y-2">
-              <Label htmlFor="pet">Patient</Label>
+              <Label htmlFor="pet">Paciente</Label>
               <Select
                 value={formData.petId}
                 onValueChange={(value) => setFormData({ ...formData, petId: value })}
               >
                 <SelectTrigger id="pet">
-                  <SelectValue placeholder="Select patient" />
+                  <SelectValue placeholder="Selecione o paciente" />
                 </SelectTrigger>
                 <SelectContent>
                   {pets.map((pet) => (
@@ -113,7 +113,7 @@ export function MedicalRecordFormDialog({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="date">Date</Label>
+              <Label htmlFor="date">Data</Label>
               <Input
                 id="date"
                 type="date"
@@ -124,7 +124,7 @@ export function MedicalRecordFormDialog({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="type">Record Type</Label>
+              <Label htmlFor="type">Tipo de registro</Label>
               <Select
                 value={formData.type}
                 onValueChange={(value: MedicalRecord['type']) =>
@@ -132,7 +132,7 @@ export function MedicalRecordFormDialog({
                 }
               >
                 <SelectTrigger id="type">
-                  <SelectValue placeholder="Select type" />
+                  <SelectValue placeholder="Selecione o tipo" />
                 </SelectTrigger>
                 <SelectContent>
                   {typeOptions.map((option) => (
@@ -145,13 +145,13 @@ export function MedicalRecordFormDialog({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="veterinarian">Veterinarian</Label>
+              <Label htmlFor="veterinarian">Veterinário</Label>
               <Select
                 value={formData.veterinarian}
                 onValueChange={(value) => setFormData({ ...formData, veterinarian: value })}
               >
                 <SelectTrigger id="veterinarian">
-                  <SelectValue placeholder="Select veterinarian" />
+                  <SelectValue placeholder="Selecione o veterinário" />
                 </SelectTrigger>
                 <SelectContent>
                   {veterinarians.map((vet) => (
@@ -165,23 +165,23 @@ export function MedicalRecordFormDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="title">Title</Label>
+            <Label htmlFor="title">Título</Label>
             <Input
               id="title"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              placeholder="e.g., Annual Vaccination, Dental Cleaning"
+              placeholder="ex.: Vacinação anual, Limpeza dentária"
               required
             />
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="description">Description</Label>
+            <Label htmlFor="description">Descrição</Label>
             <Textarea
               id="description"
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              placeholder="Detailed notes about this medical record..."
+              placeholder="Anotações detalhadas deste prontuário..."
               rows={4}
               required
             />
@@ -189,9 +189,9 @@ export function MedicalRecordFormDialog({
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-              Cancel
+              Cancelar
             </Button>
-            <Button type="submit">Add Record</Button>
+            <Button type="submit">Salvar prontuário</Button>
           </DialogFooter>
         </form>
       </DialogContent>

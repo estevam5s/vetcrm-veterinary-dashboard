@@ -88,10 +88,10 @@ Always be professional, empathetic, and accurate in your responses.`,
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Bot className="size-5" />
-            AI Assistant Settings
+            Configurações do assistente IA
           </DialogTitle>
           <DialogDescription>
-            Configure the AI assistant behavior and capabilities.
+            Configure o comportamento e os recursos do assistente de IA.
           </DialogDescription>
         </DialogHeader>
 
@@ -100,9 +100,9 @@ Always be professional, empathetic, and accurate in your responses.`,
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
                 <Cpu className="size-4" />
-                Model Selection
+                Seleção de modelo
               </CardTitle>
-              <CardDescription>Choose the AI model for the assistant</CardDescription>
+              <CardDescription>Escolha o modelo de IA do assistente</CardDescription>
             </CardHeader>
             <CardContent>
               <Select
@@ -110,7 +110,7 @@ Always be professional, empathetic, and accurate in your responses.`,
                 onValueChange={(value) => setFormData({ ...formData, model: value })}
               >
                 <SelectTrigger>
-                  <SelectValue placeholder="Select model" />
+                  <SelectValue placeholder="Selecione o modelo" />
                 </SelectTrigger>
                 <SelectContent>
                   {modelOptions.map((option) => (
@@ -137,17 +137,17 @@ Always be professional, empathetic, and accurate in your responses.`,
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
                 <Thermometer className="size-4" />
-                Temperature
+                Temperatura
               </CardTitle>
               <CardDescription>
-                Controls response randomness. Lower values are more focused, higher values are more creative.
+                Controla a aleatoriedade das respostas. Valores baixos são mais objetivos; altos, mais criativos.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-sm text-muted-foreground">Focused</span>
+                <span className="text-sm text-muted-foreground">Objetivo</span>
                 <span className="text-sm font-medium">{formData.temperature.toFixed(1)}</span>
-                <span className="text-sm text-muted-foreground">Creative</span>
+                <span className="text-sm text-muted-foreground">Criativo</span>
               </div>
               <Slider
                 value={[formData.temperature]}
@@ -164,17 +164,17 @@ Always be professional, empathetic, and accurate in your responses.`,
             <CardHeader className="pb-3">
               <CardTitle className="text-base flex items-center gap-2">
                 <FileText className="size-4" />
-                System Prompt
+                Instruções do sistema
               </CardTitle>
               <CardDescription>
-                Define the assistant&apos;s personality and capabilities
+                Defina a personalidade e os recursos do assistente
               </CardDescription>
             </CardHeader>
             <CardContent>
               <Textarea
                 value={formData.systemPrompt}
                 onChange={(e) => setFormData({ ...formData, systemPrompt: e.target.value })}
-                placeholder="Enter system prompt..."
+                placeholder="Digite as instruções do sistema..."
                 rows={8}
                 className="font-mono text-sm"
               />
@@ -185,31 +185,31 @@ Always be professional, empathetic, and accurate in your responses.`,
 
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-base">Capabilities</CardTitle>
+              <CardTitle className="text-base">Recursos</CardTitle>
               <CardDescription>
-                The assistant currently has access to the following features
+                O assistente tem acesso aos seguintes recursos
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-2">
-                <Badge variant="secondary">Read Clinic Data</Badge>
-                <Badge variant="secondary">Answer Questions</Badge>
-                <Badge variant="secondary">Veterinary Knowledge</Badge>
-                <Badge variant="outline">Schedule Appointments (coming soon)</Badge>
-                <Badge variant="outline">Update Records (coming soon)</Badge>
+                <Badge variant="secondary">Ler dados da clínica</Badge>
+                <Badge variant="secondary">Responder perguntas</Badge>
+                <Badge variant="secondary">Conhecimento veterinário</Badge>
+                <Badge variant="outline">Agendar consultas (em breve)</Badge>
+                <Badge variant="outline">Atualizar prontuários (em breve)</Badge>
               </div>
             </CardContent>
           </Card>
 
           <DialogFooter className="gap-2 sm:gap-0">
             <Button type="button" variant="ghost" onClick={handleReset}>
-              Reset to Default
+              Restaurar padrão
             </Button>
             <div className="flex gap-2">
               <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
-                Cancel
+                Cancelar
               </Button>
-              <Button type="submit">Save Settings</Button>
+              <Button type="submit">Salvar configurações</Button>
             </div>
           </DialogFooter>
         </form>

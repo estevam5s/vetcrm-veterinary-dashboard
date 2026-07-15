@@ -123,3 +123,18 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* Tailwind v4 não centraliza .container por padrão — definimos aqui (centralizado + responsivo) */
+@utility container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  max-width: 80rem;
+}
+@media (min-width: 768px) {
+  .container { padding-inline: 1.5rem; }
+}
+@media (min-width: 1280px) {
+  .container { padding-inline: 2rem; }
+}
+html { scroll-behavior: smooth; }
