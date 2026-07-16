@@ -1,4 +1,5 @@
 import React from "react"
+import { getBrandSettings } from "@/lib/brand-settings"
 import ChatWidgetMount from "@/components/ChatWidgetMount";
 import { CookieConsent } from "@/components/cookie-consent";
 import type { Metadata } from 'next'
@@ -35,10 +36,13 @@ export const metadata: Metadata = {
   },
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const brand = await getBrandSettings()
+  const brandVars = `:root{--logo-site:${brand.logo_site_px}px;--logo-login:${brand.logo_login_px}px;--logo-dashboard:${brand.logo_dashboard_px}px;--logo-admin:${brand.logo_admin_px}px;}`
   return (
     <html lang="pt-BR">
       <body className={`font-sans antialiased`}>
+        <style dangerouslySetInnerHTML={{ __html: brandVars }} />
         {children}
         <Analytics />
         {/* Pixel de visitas (módulo Visitantes / Globo do admin) */}

@@ -33,7 +33,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
       <div className="container flex h-16 items-center justify-between px-4 md:px-6">
         <Link href="/" className="flex items-center gap-3">
-          <img src="/brand-logo.png" alt="VetCRM" className="size-10 rounded-lg object-contain" />
+          <img src="/brand-logo.png" alt="VetCRM" style={{ height: "var(--logo-site, 2.5rem)", width: "var(--logo-site, 2.5rem)" }} className="rounded-lg object-contain" />
           <div className="leading-tight"><span className="block text-lg font-bold">VetCRM</span><span className="block text-xs text-muted-foreground">Gestão veterinária</span></div>
         </Link>
 
@@ -60,7 +60,7 @@ export default function Header() {
         <div className="fixed inset-0 z-50 flex min-h-dvh w-full flex-col bg-background px-6 py-4 md:hidden">
           <div className="flex items-center justify-between">
             <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-3">
-              <img src="/brand-logo.png" alt="VetCRM" className="size-10 rounded-lg object-contain" />
+              <img src="/brand-logo.png" alt="VetCRM" style={{ height: "var(--logo-site, 2.5rem)", width: "var(--logo-site, 2.5rem)" }} className="rounded-lg object-contain" />
               <span className="text-lg font-bold">VetCRM</span>
             </Link>
             <Button variant="ghost" size="icon" className="size-12" onClick={() => setOpen(false)} aria-label="Fechar menu"><X className="size-8" strokeWidth={2.5} /></Button>
