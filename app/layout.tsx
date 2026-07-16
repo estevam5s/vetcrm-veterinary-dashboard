@@ -1,5 +1,6 @@
 import React from "react"
 import ChatWidgetMount from "@/components/ChatWidgetMount";
+import { CookieConsent } from "@/components/cookie-consent";
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
@@ -46,7 +47,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             __html: `(function(){try{var i=new Image();i.src="/api/track?p=vetcrm&path="+encodeURIComponent(location.pathname)+(document.referrer?"&src="+encodeURIComponent(document.referrer):"");}catch(e){}})();`,
           }}
         />
-      <ChatWidgetMount appName="VetCRM" accent="#16a34a" /></body>
+      <ChatWidgetMount appName="VetCRM" accent="#16a34a" />
+        <CookieConsent /></body>
     </html>
   )
 }
