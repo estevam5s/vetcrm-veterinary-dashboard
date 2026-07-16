@@ -16,6 +16,7 @@ import {
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
+import { FeedbackWidget } from "@/components/feedback-widget"
 
 const metrics = [
   { value: "360", label: "visao do paciente" },
@@ -227,6 +228,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <FeedbackWidget />
     </main>
   )
 }
