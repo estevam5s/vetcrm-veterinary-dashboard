@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { CalendarCheck, FileText, PawPrint, Users } from "lucide-react"
+import { CalendarCheck, FileText, PawPrint, Users, ShieldCheck, Lock } from "lucide-react"
 
 export default function Footer() {
   return (
@@ -52,8 +52,14 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 border-t pt-6 text-xs text-muted-foreground">
-          &copy; {new Date().getFullYear()} VetCRM. Todos os direitos reservados.
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t pt-6 text-xs text-muted-foreground sm:flex-row">
+          <span>&copy; {new Date().getFullYear()} VetCRM · Desenvolvido por Estevam Souza. Todos os direitos reservados.</span>
+          <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+            <Link href="/termos" className="hover:text-primary">Termos de Uso</Link>
+            <Link href="/privacidade" className="hover:text-primary">Privacidade</Link>
+            <span className="inline-flex items-center gap-1 text-emerald-600"><ShieldCheck className="size-3.5" /> SSL Secured</span>
+            <span className="inline-flex items-center gap-1"><Lock className="size-3.5" /> LGPD Compliant</span>
+          </nav>
         </div>
       </div>
     </footer>
