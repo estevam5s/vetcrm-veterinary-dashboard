@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { stripe, admin } from '@/lib/api/helpers'
+import { sendEmail, emails, resolveEmailByCustomer } from '@/lib/email'
 
 export const runtime = 'nodejs'
 
@@ -60,6 +61,7 @@ export async function POST(req: Request) {
           stripe_subscription_id: null, cancel_at_period_end: false,
           pending_plan_slug: null, pending_cycle: null, pending_effective_at: null,
         }).eq('stripe_customer_id', s.customer)
+        { const to = await resolveEmailByCustomer(db, s.customer); if (to) await sendEmail({ to, ...emails.cancellation() }) }
         break
       }
       case 'invoice.paid':
@@ -78,6 +80,7 @@ export async function POST(req: Request) {
       case 'invoice.payment_failed': {
         const inv = event.data.object
         if (inv.customer) await db.from('subscriptions').update({ status: 'past_due' }).eq('stripe_customer_id', inv.customer)
+        { const to = await resolveEmailByCustomer(db, inv.customer); if (to) await sendEmail({ to, ...emails.dunning() }) }
         break
       }
     }
