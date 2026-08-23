@@ -1,11 +1,11 @@
 import React from "react"
 import { getBrandSettings } from "@/lib/brand-settings"
-import ChatWidgetMount from "@/components/ChatWidgetMount";
 import { CookieConsent } from "@/components/cookie-consent";
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
 
+import ChatwootLoader from "./ChatwootLoader";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://vetcrm-saas.vercel.app'
 const DESC = 'SaaS de gestão veterinária: pets, tutores, agenda, prontuários e assistente de IA. Comece grátis, sem cartão de crédito.'
 
@@ -51,8 +51,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
             __html: `(function(){try{var i=new Image();i.src="/api/track?p=vetcrm&path="+encodeURIComponent(location.pathname)+(document.referrer?"&src="+encodeURIComponent(document.referrer):"");}catch(e){}})();`,
           }}
         />
-      <ChatWidgetMount appName="VetCRM" accent="#16a34a" />
-        <CookieConsent /></body>
+      
+        <CookieConsent />        <ChatwootLoader />
+      </body>
     </html>
   )
 }
